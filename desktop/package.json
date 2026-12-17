@@ -1,7 +1,7 @@
 {
   "name": "routerbro-desktop",
   "productName": "RouterBro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "RouterBro as a desktop app: preprograms AJA KUMO and Blackmagic Videohub routers.",
   "license": "MIT",
   "private": true,
