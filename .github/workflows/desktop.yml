@@ -1,5 +1,7 @@
-# Builds the RouterBro desktop app on a Mac and on Windows (PyInstaller can't cross-compile).
-# Run it by hand from the Actions tab, or push a tag like v1.0.1 to also attach the builds to a release.
+# Builds the RouterBro desktop app for Windows (PyInstaller can't cross-compile, so it needs a Windows machine).
+# Run it by hand from the Actions tab, or push a tag like v1.0.1 to also attach the build to a release.
+# The Mac app is built on a Mac (desktop/: npm run dist): GitHub's hosted Apple Silicon Macs are often busy,
+# and a Mac job that never starts gets cancelled and reported as a failed build.
 name: Desktop app
 
 on:
@@ -12,11 +14,7 @@ permissions:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     defaults:
       run:
         working-directory: desktop
@@ -40,10 +38,8 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: RouterBro-${{ runner.os }}
-          path: |
-            desktop/dist/*.dmg
-            desktop/dist/*.exe
+          name: RouterBro-Windows
+          path: desktop/dist/*.exe
           if-no-files-found: error
       - name: Attach to the release
         if: startsWith(github.ref, 'refs/tags/')
@@ -52,7 +48,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          files=(dist/*.dmg dist/*.exe)
-          # Both jobs may try to make the release; the second one finds it there.
+          files=(dist/*.exe)
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "RouterBro $GITHUB_REF_NAME" --notes "" || true
           gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber

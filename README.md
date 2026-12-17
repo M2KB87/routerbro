@@ -62,8 +62,9 @@ Backups, live logs and saved shows go in `Documents/RouterBro/`. Save show opens
 
 - **Build on this Mac:** `pip3 install -r desktop/requirements-build.txt`, then in `desktop/`: `npm install`, `npm run dist`.
   Out comes `desktop/dist/RouterBro-<version>-mac-arm64.dmg`. `npm start` runs it from the source without packaging.
-- **Windows:** build it on a Windows PC the same way (`python` in place of `python3`),
-  or run the **Desktop app** workflow on GitHub (Actions tab), which builds both. A tag like `v1.0.1` also attaches them to a release.
+- **Windows:** run the **Desktop app** workflow on GitHub (Actions tab); the installer is under the run's Artifacts.
+  A tag like `v1.0.1` also attaches it to a release. Or build it on a Windows PC the same way (`python` in place of `python3`).
+  The Mac app is built here, not on GitHub: GitHub's Macs are often too busy and the job gets cancelled.
 - **Not signed by Apple or Microsoft.** On a Mac that downloaded it: right-click the app → Open, or
   System Settings → Privacy & Security → Open Anyway. On Windows: More info → Run anyway.
   Signing needs an Apple Developer ID ($99 a year) or a Windows code-signing certificate.
