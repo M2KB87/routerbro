@@ -1,0 +1,12 @@
+# Settings and secrets
+.env
+
+# Made while running: old router setups, live logs
+backups/
+logs/
+
+# AJA's REST API examples: their copyright, "Proprietary and Confidential". Get them from AJA.
+restapi/
+
+__pycache__/
+.DS_Store

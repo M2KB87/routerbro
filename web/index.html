@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouterBro</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "broadcast";</script>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <h1>Router<span>Bro</span></h1>
+  <span class="modeTag build" title="Build and save shows. Nothing reaches a router until you press Send to router.">BUILD · no router needed</span>
+  <input type="text" id="showName" aria-label="Show name" placeholder="Show name">
+  <label>Router: <select id="modelPick" title="The router this show is for. Sets its inputs and outputs."></select></label>
+  <button id="newBtn">New</button>
+  <button id="openBtn">Open show…</button>
+  <button id="saveBtn">Save show</button>
+  <button id="drawioBtn">Import draw.io map…</button>
+  <label id="routerPickWrap" hidden>Router in map: <select id="routerPick"></select></label>
+  <span class="gap"></span>
+  <label class="themePick">Theme <select id="themePick" aria-label="Theme"></select></label>
+  <a class="navLink live" href="/live" title="Route a connected router live, with this show's names and colours.">Go live →</a>
+  <input type="file" id="fileInput" accept=".json,.txt,application/json,text/plain" hidden>
+  <input type="file" id="drawioInput" accept=".drawio,.xml" hidden>
+</header>
+<section class="device">
+  <div class="bar">
+    <select id="brand" aria-label="Router type">
+      <option value="KUMO">AJA KUMO</option><option value="Videohub">Blackmagic Videohub</option>
+    </select>
+    <input type="text" id="ip" aria-label="Router IP address" placeholder="IP, e.g. 192.168.10.50">
+    <button id="testBtn">Test connection</button>
+    <button id="readBtn">Read from router</button>
+    <span class="gap"></span>
+    <label><input type="checkbox" id="sendNames" checked> Names</label>
+    <label><input type="checkbox" id="sendRoutes" checked> Routes</label>
+    <button id="sendBtn" class="primary">Send to router</button>
+  </div>
+  <progress id="progress" hidden></progress>
+  <div id="log" role="status"></div>
+</section>
+<div class="viewBar">
+  <span class="seg" role="group" aria-label="View"><button id="viewTable">Table</button><button id="viewButtons">Buttons</button></span>
+  <span class="viewHint">Table: names and colours. Buttons: press a destination, then its source, to plan routes.</span>
+</div>
+<section id="padsView" class="padsSection" hidden>
+  <div class="planNote">PLANNING · not connected to a router. These routes go into the show; nothing switches until you send it.</div>
+  <div id="buildPads"></div>
+</section>
+<main id="tablesView">
+  <section><h2>Sources</h2><table id="sourceTable"></table></section>
+  <section>
+    <div class="bar"><h2>Destinations and routes</h2><span class="gap"></span>
+      <button id="oneToOneBtn">Route 1 to 1</button><button id="clearRoutesBtn">Clear routes</button></div>
+    <table id="destinationTable"></table>
+  </section>
+</main>
+<script src="shared.js"></script>
+<script src="drawioImport.js"></script>
+<script src="app.js"></script>
+</body></html>

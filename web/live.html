@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouterBro Live</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "broadcast";</script>
+<link rel="stylesheet" href="style.css"></head>
+<body class="livePage off">
+<header class="liveHead">
+  <h1>Router<span>Bro</span></h1>
+  <span class="modeTag live" title="Buttons here switch the real router.">LIVE · connected only</span>
+  <span id="status" class="status" role="status">Not connected</span>
+  <span class="gap"></span>
+  <label class="themePick">Theme <select id="themePick" aria-label="Theme"></select></label>
+  <a class="navLink" href="/" title="Build and edit shows. No router needed.">← Build shows</a>
+</header>
+<section class="device">
+  <div class="bar">
+    <select id="brand" aria-label="Router type">
+      <option value="KUMO">AJA KUMO</option><option value="Videohub">Blackmagic Videohub</option>
+    </select>
+    <input type="text" id="ip" aria-label="Router IP address" placeholder="IP, e.g. 192.168.10.50">
+    <button id="connectBtn" class="primary">Connect</button>
+    <span class="gap"></span>
+    <label title="Off: pressing a source routes it at once. On: choose a source, then press Take.">
+      <input type="checkbox" id="takeMode"> Take mode</label>
+    <button id="takeBtn" disabled>Take</button>
+    <button id="undoBtn" disabled title="Put back the route you changed last.">↶ Undo</button>
+  </div>
+  <div class="bar showBar">
+    <span id="showLine"></span>
+    <button id="openBtn">Open show…</button>
+    <input type="file" id="fileInput" accept=".json,.txt,application/json,text/plain" hidden>
+  </div>
+  <div id="namesBar" class="namesBar" hidden>
+    <span id="namesText"></span>
+    <button id="sendNamesBtn">Send our names to the router</button>
+    <button id="useRouterNamesBtn">Use the router's names in the show</button>
+  </div>
+  <div id="note" class="note" role="alert"></div>
+</section>
+<div id="lostBar" class="lostBar" hidden></div>
+<section class="padsSection liveSection">
+  <div id="offline" class="offline">Not connected. Pick the router type, enter its IP and press Connect.
+    Live only works while RouterBro is connected to a router.</div>
+  <div id="livePads"></div>
+</section>
+<section class="padsSection logSection">
+  <h2>Log <small>(also saved in the logs folder)</small></h2>
+  <div id="liveLog"></div>
+</section>
+<script src="shared.js"></script>
+<script src="live.js"></script>
+</body></html>

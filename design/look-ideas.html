@@ -1,0 +1,212 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>RouterBro: look ideas</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#2a2c31; font:14px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; color:#eee; }
+.intro { padding:22px 28px 8px; } .intro h1 { margin:0 0 4px; font-size:22px; } .intro p { margin:0; color:#bbb; max-width:900px; }
+.look { margin:18px 28px 34px; }
+.look > h2 { margin:0 0 2px; font-size:18px; color:#fff; } .look > p { margin:0 0 10px; color:#aaa; font-size:13px; max-width:900px; }
+
+/* Every look is the same console: top bar, tally strip, buttons, log on the side. */
+.console { position:relative; border-radius:16px; overflow:hidden; display:grid; grid-template-columns:1fr 230px; min-height:430px; }
+.tally { position:absolute; inset:0 0 auto 0; height:4px; }
+.top { grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:16px 20px 12px; }
+.mark { width:28px; height:28px; border-radius:8px; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.logo { font-weight:800; font-size:17px; letter-spacing:-.01em; }
+.tag { font-size:11px; font-weight:800; letter-spacing:.1em; padding:4px 10px; border-radius:20px; }
+.status { font-size:12px; } .gap { flex:1; }
+.ctl { font:inherit; font-size:13px; padding:7px 14px; border-radius:8px; cursor:pointer; }
+.board { padding:6px 20px 20px; }
+.lbl { font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin:8px 0 8px; }
+.row { display:grid; grid-template-columns:repeat(8, 1fr); gap:10px; }
+.pad { position:relative; height:76px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; user-select:none; transition:transform .08s, box-shadow .15s, background .15s; overflow:hidden; }
+.pad:active { transform:translateY(1px) scale(.98); }
+.pad i { position:absolute; top:4px; left:7px; font-style:normal; font-size:10px; }
+.pad b { font-weight:700; font-size:15px; line-height:1.05; } .pad small { font-size:10px; margin-top:3px; }
+.side { padding:6px 16px 16px; font-size:12px; } .side .lbl { margin-top:8px; }
+.side div.l { padding:3px 0; } .side span { opacity:.55; margin-right:6px; font-variant-numeric:tabular-nums; }
+@keyframes blink { 50% { opacity:.35; } }
+.pad.pend { animation:blink .8s steps(2) infinite; }
+.pad.lock { opacity:.35; }
+
+/* ---------- 1. Frosted glass ---------- */
+.glass .console { background:
+  radial-gradient(circle at 12% 20%, #ff5f6d88, transparent 40%), radial-gradient(circle at 85% 15%, #3e63dd99, transparent 45%),
+  radial-gradient(circle at 60% 95%, #12a59488, transparent 45%), #12131a; color:#fff; }
+.glass .tally { background:linear-gradient(90deg, #ff3b3b, #ff7a59); box-shadow:0 0 18px #ff3b3b; }
+.glass .mark { background:linear-gradient(135deg, #ffffff55, #ffffff11); border:1px solid #ffffff55; backdrop-filter:blur(10px); }
+.glass .tag { background:#ff3b3bcc; color:#fff; box-shadow:0 0 14px #ff3b3b88; }
+.glass .status { color:#ffd6d6; }
+.glass .ctl { background:#ffffff14; color:#fff; border:1px solid #ffffff30; backdrop-filter:blur(12px); }
+.glass .lbl { color:#ffffffaa; }
+.glass .pad { background:linear-gradient(160deg, #ffffff2a, #ffffff08 60%), color-mix(in srgb, var(--c) 22%, transparent);
+  border:1px solid #ffffff38; backdrop-filter:blur(14px) saturate(160%); color:#fff;
+  box-shadow:inset 0 1px 0 #ffffff60, 0 8px 24px #0005; }
+.glass .pad::after { content:""; position:absolute; inset:0 0 55% 0; background:linear-gradient(#ffffff30, transparent); pointer-events:none; }
+.glass .pad i { opacity:.7; } .glass .pad small { opacity:.8; }
+.glass .pad.lit { background:linear-gradient(160deg, #ffffff55, #ffffff10 60%), color-mix(in srgb, var(--c) 75%, transparent);
+  border-color:#fff; box-shadow:inset 0 1px 0 #fff, 0 0 26px color-mix(in srgb, var(--c) 90%, transparent); }
+.glass .pad.sel { border:2px solid #fff; box-shadow:inset 0 1px 0 #fff, 0 0 0 4px #ffffff30; }
+.glass .side { background:#ffffff0d; border-left:1px solid #ffffff1f; backdrop-filter:blur(16px); }
+
+/* ---------- 2. Glossy gel (Aqua-style glass) ---------- */
+.gel .console { background:linear-gradient(#e9edf2, #cfd6df); color:#1c2230; }
+.gel .tally { background:#e0262b; }
+.gel .mark { background:linear-gradient(#ff8a7a, #d8261c); color:#fff; box-shadow:inset 0 1px 0 #fff8, 0 2px 4px #0004; }
+.gel .logo { color:#1c2230; } .gel .tag { background:linear-gradient(#ff6b6b, #c81e1e); color:#fff; box-shadow:inset 0 1px 0 #fff8; }
+.gel .status { color:#a31515; font-weight:600; }
+.gel .ctl { background:linear-gradient(#fff, #dde3ea); border:1px solid #9aa6b5; color:#1c2230; box-shadow:inset 0 1px 0 #fff; }
+.gel .lbl { color:#56627a; }
+.gel .pad { color:#fff; text-shadow:0 1px 2px #0006;
+  background:linear-gradient(color-mix(in srgb, var(--c) 55%, #fff), var(--c) 50%, color-mix(in srgb, var(--c) 80%, #000));
+  border:1px solid color-mix(in srgb, var(--c) 60%, #000); box-shadow:0 3px 6px #0003, inset 0 -6px 12px color-mix(in srgb, var(--c) 50%, #fff); filter:saturate(.55) brightness(.92); }
+.gel .pad::before { content:""; position:absolute; left:6%; right:6%; top:3px; height:44%; border-radius:8px 8px 40% 40%;
+  background:linear-gradient(#ffffffd0, #ffffff20); pointer-events:none; }
+.gel .pad.lit { filter:none; box-shadow:0 0 0 3px #fff, 0 0 18px var(--c), inset 0 -6px 12px color-mix(in srgb, var(--c) 50%, #fff); }
+.gel .pad.sel { filter:none; box-shadow:0 0 0 3px #1c2230, 0 3px 6px #0003; }
+.gel .side { background:#ffffff80; border-left:1px solid #b8c2cf; color:#1c2230; }
+
+/* ---------- 3. Backlit hardware ---------- */
+.hw .console { background:linear-gradient(#1b1d21, #121316); color:#d9dce1; font-family:"DIN Alternate", "DIN Condensed", -apple-system, sans-serif; }
+.hw .tally { background:#ff3030; box-shadow:0 0 14px #ff3030; }
+.hw .mark { background:#2a2d33; color:#ff4d4d; border:1px solid #3a3e46; box-shadow:inset 0 1px 0 #ffffff14; }
+.hw .tag { background:transparent; color:#ff4d4d; border:1px solid #ff4d4d; }
+.hw .status { color:#ff8080; } .hw .ctl { background:linear-gradient(#2c2f36, #1f2126); color:#d9dce1; border:1px solid #3a3e46; }
+.hw .lbl { color:#6f7784; }
+.hw .pad { font-family:"DIN Condensed", "Avenir Next Condensed", sans-serif; text-transform:uppercase; letter-spacing:.04em;
+  background:linear-gradient(#2a2d33, #1d1f24); border:1px solid #0b0c0e;
+  box-shadow:inset 0 1px 0 #ffffff1a, inset 0 -2px 0 #0008, 0 2px 0 #000; color:color-mix(in srgb, var(--c) 65%, #999); }
+.hw .pad::after { content:""; position:absolute; top:7px; right:8px; width:7px; height:7px; border-radius:50%; background:#3a3e46; }
+.hw .pad b { font-size:19px; font-weight:700; } .hw .pad i { color:#6f7784; }
+.hw .pad.lit { background:linear-gradient(color-mix(in srgb, var(--c) 45%, #2a2d33), color-mix(in srgb, var(--c) 25%, #1d1f24)); color:#fff;
+  box-shadow:inset 0 0 18px color-mix(in srgb, var(--c) 70%, transparent), 0 0 16px color-mix(in srgb, var(--c) 55%, transparent); }
+.hw .pad.lit::after { background:var(--c); box-shadow:0 0 8px var(--c); }
+.hw .pad.sel { color:#fff; box-shadow:inset 0 0 0 2px #e8e8e8, 0 2px 0 #000; } .hw .pad.sel::after { background:#fff; box-shadow:0 0 8px #fff; }
+.hw .side { border-left:1px solid #2a2d33; background:#0e0f11; font-family:"SF Mono", Menlo, monospace; font-size:11px; color:#9aa3ad; }
+
+/* ---------- 4. Neon ---------- */
+.neon .console { background:#07070c; color:#e9e6ff; }
+.neon .tally { background:linear-gradient(90deg, #ff2e88, #ff2e2e, #ff2e88); box-shadow:0 0 20px #ff2e88; }
+.neon .mark { border:2px solid #ff2e88; color:#ff2e88; box-shadow:0 0 12px #ff2e88, inset 0 0 8px #ff2e8866; }
+.neon .logo { text-shadow:0 0 12px #b18cff; } .neon .tag { border:1px solid #ff2e88; color:#ff7ab8; box-shadow:0 0 10px #ff2e8888; background:transparent; }
+.neon .status { color:#ff7ab8; } .neon .ctl { background:transparent; color:#e9e6ff; border:1px solid #4b3d7a; }
+.neon .lbl { color:#7d6fb3; }
+.neon .pad { background:#0e0d18; border:1.5px solid color-mix(in srgb, var(--c) 55%, #000); color:color-mix(in srgb, var(--c) 70%, #fff);
+  box-shadow:inset 0 0 10px color-mix(in srgb, var(--c) 20%, transparent); }
+.neon .pad.lit { border-color:var(--c); color:#fff; background:color-mix(in srgb, var(--c) 18%, #0e0d18);
+  box-shadow:0 0 14px var(--c), 0 0 34px color-mix(in srgb, var(--c) 50%, transparent), inset 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+  text-shadow:0 0 8px var(--c); }
+.neon .pad.sel { border-color:#fff; box-shadow:0 0 12px #fff8; color:#fff; }
+.neon .side { border-left:1px solid #1d1a33; color:#a99ee0; }
+
+/* ---------- 5. Studio light (a Build-page feel) ---------- */
+.studio .console { background:#fbfaf7; color:#1f2328; }
+.studio .tally { background:#e3e0d8; }
+.studio .mark { background:#1f2328; color:#fbfaf7; border-radius:50%; }
+.studio .tag { background:#efece4; color:#5d5a52; }
+.studio .status { color:#77736a; } .studio .ctl { background:#fff; border:1px solid #d9d5ca; color:#1f2328; box-shadow:0 1px 2px #0000000d; }
+.studio .lbl { color:#8a857a; }
+.studio .pad { background:#fff; border:1px solid #e3e0d8; color:#1f2328; box-shadow:0 1px 2px #0000000f, 0 4px 12px #0000000a; }
+.studio .pad::before { content:""; position:absolute; left:10px; right:10px; bottom:8px; height:3px; border-radius:3px; background:var(--c); }
+.studio .pad.lit { background:#1f2328; color:#fff; border-color:#1f2328; } .studio .pad.lit::before { background:var(--c); box-shadow:0 0 8px var(--c); }
+.studio .pad.sel { border:2px solid #1f2328; }
+.studio .side { border-left:1px solid #ece9e1; color:#5d5a52; }
+
+/* ---------- A. Broadcast panel: colour as a strip, amber when on air ---------- */
+.panel .console { background:#0f1114; color:#e6e8eb; }
+.panel .tally { background:#e5484d; }
+.panel .mark { background:#1c2027; border:1px solid #2b313b; color:#ffb224; }
+.panel .tag { background:#e5484d; color:#fff; } .panel .status { color:#ff9b9e; }
+.panel .ctl { background:#1c2027; color:#e6e8eb; border:1px solid #2b313b; }
+.panel .lbl { color:#7b8594; }
+.panel .pad { background:#1c2027; border:1px solid #2b313b; color:#e6e8eb; }
+.panel .pad::before { content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--c); }
+.panel .pad i { opacity:.6; margin-top:3px; }
+.panel .pad.lit { background:#3a2f12; border-color:#ffb224; color:#ffd27a; box-shadow:0 0 0 1px #ffb224, 0 0 16px #ffb22466; }
+.panel .pad.sel { border-color:#fff; box-shadow:0 0 0 2px #fff; }
+.panel .side { border-left:1px solid #1f242c; color:#9aa4b2; }
+
+/* ---------- B. Simple backlit: dark until active, then glows in its colour ---------- */
+.backlit .console { background:#08090b; color:#d9dce1; }
+.backlit .tally { background:#ff4d4d; }
+.backlit .mark { border:1px solid #333a45; color:#ff4d4d; }
+.backlit .tag { background:transparent; color:#ff4d4d; border:1px solid #ff4d4d; } .backlit .status { color:#ff8080; }
+.backlit .ctl { background:#141619; color:#d9dce1; border:1px solid #23262c; }
+.backlit .lbl { color:#6b7280; }
+.backlit .pad { background:#141619; border:1px solid #23262c; color:color-mix(in srgb, var(--c) 55%, #aaa); }
+.backlit .pad.lit { background:color-mix(in srgb, var(--c) 35%, #141619); color:#fff; border-color:var(--c);
+  box-shadow:0 0 18px color-mix(in srgb, var(--c) 70%, transparent), inset 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.backlit .pad.sel { background:#2a2d33; color:#fff; border-color:#fff; }
+.backlit .side { border-left:1px solid #1a1c20; color:#9aa3ad; }
+
+/* ---------- C. Light and calm: soft tints, one blue for what's lit ---------- */
+.calm .console { background:#f4f5f7; color:#1d2330; }
+.calm .tally { background:#d92d20; }
+.calm .mark { background:#2563eb; color:#fff; }
+.calm .tag { background:#d92d20; color:#fff; } .calm .status { color:#b42318; }
+.calm .ctl { background:#fff; color:#1d2330; border:1px solid #d0d5dd; }
+.calm .lbl { color:#667085; }
+.calm .pad { background:color-mix(in srgb, var(--c) 16%, #fff); border:1px solid color-mix(in srgb, var(--c) 35%, #fff); color:#1d2330; }
+.calm .pad.lit { background:#2563eb; border-color:#2563eb; color:#fff; box-shadow:0 2px 10px #2563eb55; }
+.calm .pad.sel { border:2px solid #1d2330; box-shadow:0 0 0 3px #1d233022; }
+.calm .side { border-left:1px solid #e4e7ec; color:#475467; }
+
+/* ---------- jump links ---------- */
+.jump { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.jump a { color:#eee; text-decoration:none; font-size:13px; padding:5px 11px; border:1px solid #555; border-radius:20px; }
+.jump a:hover { background:#3a3d44; }
+.group { margin:26px 28px 0; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:#999; }
+
+</style></head><body>
+<div class="intro"><h1>RouterBro: look ideas</h1>
+<p>All the looks considered for RouterBro's themes, on one page, each as a full Live screen. You can click them: press a destination, then a source.
+In each one, Destination 2 starts chosen, Source 5 is waiting for Take, and Destination 6 is locked.
+A–C are simpler colour schemes; 1–5 are bolder looks. 5 is meant more for the Build page.</p>
+<div class="jump" id="jump"></div></div>
+<div id="out"></div>
+<script>
+const C = {red:"#e5484d", orange:"#f76b15", yellow:"#ffc53d", green:"#30a46c", teal:"#12a594", blue:"#3e63dd", purple:"#8e4ec6", pink:"#d6409f", grey:"#8b93a1"};
+const src = [["CAM 1","red"],["CAM 2","red"],["CAM 3","red"],["GFX","blue"],["PLAYBACK","green"],["ZOOM","purple"],["CLEAN","yellow"],["BARS","grey"]];
+const dst = [["LED WALL","orange"],["IMAG L","teal"],["IMAG R","teal"],["REC 1","pink"],["STREAM","pink"],["CONF MON","grey"],["DSM","grey"],["SPARE","grey"]];
+const looks = [
+  ["panel", "A · Broadcast panel", "Dark and quiet. Your colour is a strip along the top; the button lights up amber when it's on air. Colour and state never fight."],
+  ["backlit", "B · Simple backlit", "Buttons sit dark until they're active, then glow in their own colour. A plainer version of 3."],
+  ["calm", "C · Light and calm", "Light background with soft tints of your colours. One blue for what's lit; red only for LIVE."],
+  ["glass", "1 · Frosted glass", "See-through buttons over a soft colour wash. Each button is tinted with its colour, and it fills with that colour and glows when it's on air."],
+  ["gel", "2 · Glossy gel", "Shiny, rounded glass buttons with a highlight across the top, like old Mac OS X Aqua. Playful and very \"button\"."],
+  ["hw", "3 · Backlit hardware", "Dark machined panel, condensed engraved-style labels, and an LED in each button's corner. Lit buttons glow in their colour, like a real router panel."],
+  ["neon", "4 · Neon", "Black with glowing outlines. Loud and fun; the on-air source is hard to miss."],
+  ["studio", "5 · Studio light", "Calm white cards with a colour bar along the bottom. The lit button turns black. A good fit for Build, paired with one of the dark looks for Live."]];
+document.getElementById("jump").innerHTML = looks.map(([cls, title]) => `<a href="#${cls}">${title}</a>`).join("");
+looks.forEach(([cls, title, why], n) => {
+  if (n === 0 || n === 3) document.getElementById("out").insertAdjacentHTML("beforeend",
+    `<div class="group">${n === 0 ? "Colour schemes" : "Bolder looks"}</div>`);
+  const state = {routes:[5,1,2,1,4,1,7,8], sel:1, pend:4};
+  const box = document.createElement("section");
+  box.className = "look " + cls;
+  box.id = cls;
+  document.getElementById("out").append(box);
+  const log = ["10:31:02 Connected to KUMO 16x16 Matrix", "10:31:40 IMAG L ← CAM 1", "10:32:05 LED WALL ← PLAYBACK"];
+  const pad = (b, i, cls2, sub) => `<div class="pad ${cls2}" data-i="${i}" style="--c:${C[b[1]]}"><i>${i + 1}</i><b>${b[0]}</b>${sub ? `<small>← ${sub}</small>` : ""}</div>`;
+  function draw() {
+    const lit = state.sel === null ? -1 : state.routes[state.sel] - 1;
+    box.innerHTML = `<h2>${title}</h2><p>${why}</p><div class="console"><div class="tally"></div>
+      <div class="top"><div class="mark">R</div><span class="logo">RouterBro</span><span class="tag">LIVE</span>
+        <span class="status">● KUMO 1616 at 192.168.10.50</span><span class="gap"></span>
+        <button class="ctl">Take mode</button><button class="ctl">↶ Undo</button><button class="ctl">Disconnect</button></div>
+      <div class="board"><div class="lbl">Sources</div><div class="row src">${src.map((b, i) => pad(b, i, i === lit ? "lit" : i === state.pend ? "pend" : "")).join("")}</div>
+        <div class="lbl" style="margin-top:16px">Destinations</div><div class="row dst">${dst.map((b, i) =>
+          pad(b, i, i === state.sel ? "sel" : i === 5 ? "lock" : "", src[state.routes[i] - 1][0])).join("")}</div></div>
+      <div class="side"><div class="lbl">Log</div>${log.slice().reverse().map(l => `<div class="l"><span>${l.slice(0, 8)}</span>${l.slice(9)}</div>`).join("")}</div></div>`;
+    box.querySelectorAll(".dst .pad").forEach(p => p.onclick = () => { const i = +p.dataset.i; if (i === 5) return; state.sel = state.sel === i ? null : i; state.pend = null; draw(); });
+    box.querySelectorAll(".src .pad").forEach(p => p.onclick = () => {
+      if (state.sel === null) return;
+      state.routes[state.sel] = +p.dataset.i + 1; state.pend = null;
+      const t = new Date().toTimeString().slice(0, 8);
+      log.push(`${t} ${dst[state.sel][0]} ← ${src[+p.dataset.i][0]}`);
+      draw();
+    });
+  }
+  draw();
+});
+</script></body></html>

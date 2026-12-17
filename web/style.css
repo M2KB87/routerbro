@@ -1,0 +1,159 @@
+/* RouterBro's look. Three themes, picked in the header of either page (shared.js setupThemePicker):
+   html[data-theme="broadcast"] (the default), "neon" and "glass". Each theme sets the variables below,
+   then adds its own touches to the router buttons (.pad) and panels at the end of this file. */
+
+:root, html[data-theme="broadcast"] {
+  --bg:#0f1114; --bg-image:none; --panel:#171a1f; --panel-blur:none; --line:#2b313b; --text:#e6e8eb; --dim:#8a94a3;
+  --accent:#ffb224; --accent-text:#1f1500; --live:#e5484d; --ok:#4cc38a; --bad:#ff7b7b;
+  --input:#0c0e11; --button:#1f242c; --button-hover:#2a313b; --shadow:0 6px 18px #0009;
+  --pad:#1c2027; --pad-text:#e6e8eb; --radius:10px;
+}
+html[data-theme="neon"] {
+  --bg:#07070c; --bg-image:radial-gradient(circle at 15% 0%, #ff2e8818, transparent 40%), radial-gradient(circle at 90% 10%, #6b4bff1c, transparent 45%);
+  --panel:#0d0c16; --line:#2a2350; --text:#ece9ff; --dim:#8d80c4;
+  --accent:#ff2e88; --accent-text:#fff; --live:#ff2e88; --ok:#3dffb0; --bad:#ff6b9a;
+  --input:#07070c; --button:#120f22; --button-hover:#1c1736; --shadow:0 0 24px #6b4bff22;
+  --pad:#0e0d18; --pad-text:#ece9ff;
+}
+html[data-theme="glass"] {
+  --bg:#12131a; --bg-image:radial-gradient(circle at 10% 15%, #ff5f6d70, transparent 38%), radial-gradient(circle at 88% 10%, #3e63dd80, transparent 42%),
+    radial-gradient(circle at 60% 100%, #12a59470, transparent 45%), radial-gradient(circle at 30% 70%, #8e4ec650, transparent 40%);
+  --panel:#ffffff12; --panel-blur:blur(18px) saturate(150%); --line:#ffffff2e; --text:#fff; --dim:#ffffffa6;
+  --accent:#ffffff; --accent-text:#12131a; --live:#ff3b3b; --ok:#7dffc4; --bad:#ffb3b3;
+  --input:#00000030; --button:#ffffff16; --button-hover:#ffffff26; --shadow:0 10px 30px #0005;
+  --pad:#ffffff10; --pad-text:#fff; --radius:14px;
+}
+
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100vh; background:var(--bg-image), var(--bg); background-attachment:fixed; color:var(--text);
+  font:14px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; }
+header { display:flex; align-items:center; gap:8px; padding:14px 22px; flex-wrap:wrap; }
+h1 { font-size:18px; margin:0 12px 0 0; letter-spacing:-.01em; } h1 span { color:var(--accent); }
+h2 { font-size:15px; margin:0 0 8px; }
+main { display:grid; grid-template-columns:1fr 1.4fr; gap:18px; padding:18px 22px; align-items:start; }
+section { background:var(--panel); backdrop-filter:var(--panel-blur); -webkit-backdrop-filter:var(--panel-blur);
+  border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; min-width:0; }
+.device { margin:0 22px; position:sticky; top:8px; z-index:2; box-shadow:var(--shadow); }
+.bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.gap { flex:1; }
+input[type=text], select { background:var(--input); color:var(--text); border:1px solid var(--line);
+  border-radius:6px; padding:6px 8px; font:inherit; min-width:0; }
+select option, select optgroup { background:var(--bg); color:var(--text); }
+button { background:var(--button); color:var(--text); border:1px solid var(--line); border-radius:6px;
+  padding:7px 12px; font:inherit; cursor:pointer; }
+button:hover { background:var(--button-hover); }
+button.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+#showName { width:220px; } #ip { width:210px; }
+progress { width:100%; margin-top:10px; accent-color:var(--accent); }
+#log { margin-top:8px; font-size:13px; max-height:150px; overflow:auto; }
+.ok { color:var(--ok); } .bad { color:var(--bad); } .dim { color:var(--dim); }
+table { width:100%; border-collapse:collapse; table-layout:fixed; }
+th { font-size:12px; color:var(--dim); font-weight:500; text-align:left; }
+td, th { padding:3px 4px; }
+td input[type=text], td select { width:100%; }
+.numCol { width:28px; } .keyCol { width:88px; } .colorCol { width:96px; }
+td:first-child { color:var(--dim); font-variant-numeric:tabular-nums; }
+.long { border-color:var(--accent) !important; }
+@media (max-width:1000px) { main { grid-template-columns:1fr; } .device { position:static; } }
+
+/* ----- Header: which page you're on, the theme, the way to the other page ----- */
+.modeTag { font-size:11px; font-weight:800; letter-spacing:.08em; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.modeTag.build { background:var(--button); color:var(--dim); border:1px solid var(--line); }
+.modeTag.live { background:var(--live); color:#fff; }
+.navLink { color:var(--text); text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:6px 12px; background:var(--button); }
+.navLink:hover { background:var(--button-hover); }
+.navLink.live { border-color:var(--live); color:var(--live); }
+.themePick { color:var(--dim); font-size:12px; display:flex; align-items:center; gap:6px; }
+
+/* ----- Router buttons (shared.js drawButtons), and the small button preview in Build's table (.key) ----- */
+.padsSection { margin:0 22px 18px; }
+.padLabel { font-size:11px; color:var(--dim); text-transform:uppercase; letter-spacing:.12em; margin:4px 0 8px; }
+.pads { display:grid; grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)); gap:10px; margin-bottom:16px; }
+.pad, .key { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; overflow:hidden;
+  background:var(--pad); color:var(--pad-text); border:1px solid var(--line); text-align:center; }
+.pad { gap:1px; height:76px; padding:12px 4px 4px; border-radius:10px; font-weight:700; font-size:14px; line-height:1.15;
+  transition:transform .08s, box-shadow .15s, background .15s, border-color .15s; }
+.pad:active { transform:translateY(1px) scale(.98); }
+.pad span { max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:16px; }
+.pad i { position:absolute; top:6px; left:7px; font-style:normal; font-size:10px; font-weight:500; opacity:.6; }
+.pad small { max-width:100%; font-size:10px; font-weight:500; opacity:.75; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+.key { height:40px; border-radius:6px; padding:3px 4px 0; font-size:12px; font-weight:600; line-height:1.2; }
+.key span { white-space:nowrap; overflow:hidden; min-height:14px; max-width:100%; }
+.pad.extra { background:transparent; border:2px dashed var(--line); color:var(--dim); box-shadow:none; }
+.pad.pending { animation:blink .8s steps(2) infinite; }
+.pad.locked { opacity:.4; }
+.pad.mark::after { content:"≠"; position:absolute; top:4px; right:7px; color:var(--accent); font-size:14px; }
+@keyframes blink { 50% { opacity:.35; } }
+
+/* Broadcast: your colour is a strip along the top; on air lights amber. */
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad::before,
+html:not([data-theme="neon"]):not([data-theme="glass"]) .key::before {
+  content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--c); }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .key::before { height:4px; }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad.extra::before { display:none; }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad:hover { border-color:#4a5262; }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad.lit { background:#3a2f12; border-color:var(--accent); color:#ffd27a;
+  box-shadow:0 0 0 1px var(--accent), 0 0 18px #ffb22466; }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad.selected { border-color:#fff; box-shadow:0 0 0 2px #fff; }
+html:not([data-theme="neon"]):not([data-theme="glass"]) .pad.pending { border-color:var(--accent); }
+
+/* Neon: glowing outlines in each button's colour; on air blazes. */
+html[data-theme="neon"] .pad, html[data-theme="neon"] .key {
+  border:1.5px solid color-mix(in srgb, var(--c) 55%, #000); color:color-mix(in srgb, var(--c) 65%, #fff);
+  box-shadow:inset 0 0 10px color-mix(in srgb, var(--c) 18%, transparent); }
+html[data-theme="neon"] .pad:hover { border-color:var(--c); }
+html[data-theme="neon"] .pad.lit { border-color:var(--c); color:#fff; background:color-mix(in srgb, var(--c) 18%, var(--pad)); text-shadow:0 0 8px var(--c);
+  box-shadow:0 0 14px var(--c), 0 0 34px color-mix(in srgb, var(--c) 50%, transparent), inset 0 0 18px color-mix(in srgb, var(--c) 45%, transparent); }
+html[data-theme="neon"] .pad.selected { border-color:#fff; color:#fff; box-shadow:0 0 14px #ffffff88; }
+html[data-theme="neon"] .pad.pending { border-color:var(--c); color:#fff; }
+html[data-theme="neon"] h1 { text-shadow:0 0 12px #b18cff; }
+html[data-theme="neon"] .modeTag.live { background:transparent; color:#ff7ab8; border:1px solid var(--live); box-shadow:0 0 10px #ff2e8888; }
+html[data-theme="neon"] button.primary, html[data-theme="neon"] #takeBtn.armed { box-shadow:0 0 14px #ff2e8888; }
+html[data-theme="neon"] section { box-shadow:inset 0 0 0 1px #ffffff05; }
+
+/* Frosted glass: see-through, tinted with each button's colour; on air fills and glows. */
+html[data-theme="glass"] .pad, html[data-theme="glass"] .key {
+  background:linear-gradient(160deg, #ffffff2a, #ffffff08 60%), color-mix(in srgb, var(--c) 24%, transparent);
+  border:1px solid #ffffff38; color:#fff; box-shadow:inset 0 1px 0 #ffffff60, 0 8px 22px #0004;
+  backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%); }
+html[data-theme="glass"] .pad::before { content:""; position:absolute; inset:0 0 55% 0; background:linear-gradient(#ffffff30, transparent); pointer-events:none; }
+html[data-theme="glass"] .pad:hover { border-color:#ffffff80; }
+html[data-theme="glass"] .pad.lit { border-color:#fff;
+  background:linear-gradient(160deg, #ffffff55, #ffffff10 60%), color-mix(in srgb, var(--c) 78%, transparent);
+  box-shadow:inset 0 1px 0 #fff, 0 0 28px color-mix(in srgb, var(--c) 90%, transparent); }
+html[data-theme="glass"] .pad.selected { border:2px solid #fff; box-shadow:inset 0 1px 0 #fff, 0 0 0 4px #ffffff30; }
+html[data-theme="glass"] .pad.extra { background:#ffffff08; backdrop-filter:none; }
+html[data-theme="glass"] .modeTag.live { box-shadow:0 0 14px #ff3b3b88; }
+html[data-theme="glass"] .pad.mark::after { color:#ffd27a; }
+
+/* ----- Build: table or buttons ----- */
+.viewBar { display:flex; gap:12px; align-items:center; margin:16px 22px 0; flex-wrap:wrap; }
+.viewBar + .padsSection { margin-top:12px; }
+.seg { display:inline-flex; } .seg button { border-radius:0; } .seg button:first-child { border-radius:6px 0 0 6px; }
+.seg button:last-child { border-radius:0 6px 6px 0; margin-left:-1px; }
+.seg button.on { background:var(--button-hover); border-color:var(--dim); }
+.viewHint { color:var(--dim); font-size:12px; }
+.planNote { border:1px dashed var(--line); color:var(--dim); border-radius:8px; padding:8px 12px; margin-bottom:12px;
+  font-size:12px; letter-spacing:.03em; }
+
+/* ----- Live ----- */
+.livePage header { border-top:4px solid var(--line); }
+.livePage.live header { border-top-color:var(--live); }
+.status { font-weight:600; }
+.livePage.live .status { color:color-mix(in srgb, var(--live) 60%, #fff); }
+.livePage.lost .status, .livePage.off .status { color:var(--dim); }
+.showBar { margin-top:8px; font-size:13px; }
+.namesBar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px; padding:8px 10px;
+  border:1px solid var(--accent); border-radius:8px; color:var(--accent); font-size:13px; }
+.note { margin-top:6px; min-height:18px; font-size:13px; }
+.lostBar { margin:12px 22px 0; padding:10px 14px; background:color-mix(in srgb, var(--live) 30%, #000); border:1px solid var(--live);
+  border-radius:8px; font-weight:600; color:#fff; }
+.liveSection { margin-top:16px; }
+.offline { color:var(--dim); padding:30px 10px; text-align:center; }
+#livePads.frozen { opacity:.45; pointer-events:none; }
+#takeBtn.armed { background:var(--live); border-color:var(--live); color:#fff; font-weight:700; animation:blink .8s steps(2) infinite; }
+.logSection h2 small { color:var(--dim); font-weight:400; font-size:12px; }
+#liveLog { font-size:13px; max-height:220px; overflow:auto; font-variant-numeric:tabular-nums; }
