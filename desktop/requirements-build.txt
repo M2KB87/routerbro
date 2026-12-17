@@ -1,0 +1,2 @@
+# Only for packaging the desktop app. RouterBro itself needs nothing beyond Python 3.
+pyinstaller==6.10.0

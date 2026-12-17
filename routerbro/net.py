@@ -2,6 +2,7 @@
 
 import re
 import subprocess
+import sys
 
 
 class RouterError(Exception):
@@ -17,23 +18,27 @@ def split_address(address, default_port, brand):
 
 
 def link_local_source(host):
-    """This Mac's own 169.254 address, needed to reach a router on a 169.254 address.
+    """This computer's own 169.254 address, needed to reach a router on a 169.254 address.
 
-    With a normal address as well, macOS sends from that one and the router can't reply.
+    With a normal address as well, the computer may send from that one and the router can't reply.
     """
     if not host.startswith("169.254."):
         return None
+    if sys.platform == "win32":
+        command, pattern, extra = ["ipconfig"], r"\b(169\.254\.\d+\.\d+)", {"creationflags": subprocess.CREATE_NO_WINDOW}
+    else:
+        command, pattern, extra = ["/sbin/ifconfig"], r"\binet (169\.254\.\d+\.\d+)", {}
     try:
-        text = subprocess.run(["/sbin/ifconfig"], capture_output=True, text=True, timeout=5).stdout
+        text = subprocess.run(command, capture_output=True, text=True, timeout=5, **extra).stdout
     except (OSError, subprocess.SubprocessError):
         return None
-    match = re.search(r"\binet (169\.254\.\d+\.\d+)", text)
+    match = re.search(pattern, text)
     return (match.group(1), 0) if match else None
 
 
 def no_answer(brand, host, source):
     if host.startswith("169.254.") and not source:
-        return RouterError(f"The {brand} is on a 169.254 address and this Mac isn't. Add one in "
-                           "Terminal (see \"Router on a 169.254 address\" in README.md).")
+        return RouterError(f"The {brand} is on a 169.254 address and this computer isn't. Add one "
+                           "(see \"Router on a 169.254 address\" in RouterBro's README).")
     return RouterError(f"The {brand} didn't answer. Check the IP, the cable, and that "
-                       "this Mac is on the same network.")
+                       "this computer is on the same network.")

@@ -4,7 +4,7 @@ Preprograms video routers: button names and routes. Works with an AJA KUMO (16x1
 and a Blackmagic Videohub (any size; tested against a fake 10x10 12G so far).
 Needs Python 3 only. Replaces KUMO Flow and the Videohub Loader.
 
-**Start:** double-click `RouterBro.command` (or run `python3 main.py`).
+**Start:** double-click `RouterBro.command` (or run `python3 main.py`), or use the desktop app (below).
 
 - **Router** (top bar): the model the show is for, with its inputs and outputs (KUMO 1616, Videohub 10x10 12G…).
   It sizes the show and is saved in it, so a show can be built with no router plugged in. `Other size…` takes any size.
@@ -45,13 +45,29 @@ Not supported yet: a KUMO with a login password, 16x4 and 64x64 KUMOs.
   - Every route is logged on the page and in `logs/live YYYY-MM-DD.txt`.
 
 ## Router on a 169.254 address
-The Mac needs a 169.254 address too. Find the router's network port with `ifconfig` (`en6` here), then:
+The computer needs a 169.254 address too. Find the router's network port with `ifconfig` (`en6` here), then:
 `sudo ifconfig en6 alias 169.254.100.1 255.255.0.0`. It lasts until a restart. The app then uses it by itself.
+On Windows, a network port with no DHCP server gives itself a 169.254 address after about a minute;
+or set one in the adapter's IPv4 settings.
 To find a KUMO's name on the network: `dns-sd -B _http._tcp`, then `dns-sd -G v4 <name>.local`.
 
 ## Try it without a router
 - KUMO: `python3 tools/fake_kumo.py 32 8099`, then use `127.0.0.1:8099` as the IP.
 - Videohub: `python3 tools/fake_videohub.py 10 9991`, then pick Videohub and use `127.0.0.1:9991`.
+
+## Desktop app (Mac and Windows)
+`desktop/` wraps RouterBro in an Electron window. The app carries its own Python, so nothing needs installing.
+It runs the same local server on port 8770 (only one copy at a time: quit `RouterBro.command` first).
+Backups, live logs and saved shows go in `Documents/RouterBro/`. Save show opens a Save dialog.
+
+- **Build on this Mac:** `pip3 install -r desktop/requirements-build.txt`, then in `desktop/`: `npm install`, `npm run dist`.
+  Out comes `desktop/dist/RouterBro-<version>-mac-arm64.dmg`. `npm start` runs it from the source without packaging.
+- **Windows:** build it on a Windows PC the same way (`python` in place of `python3`),
+  or run the **Desktop app** workflow on GitHub (Actions tab), which builds both. A tag like `v1.0.1` also attaches them to a release.
+- **Not signed by Apple or Microsoft.** On a Mac that downloaded it: right-click the app → Open, or
+  System Settings → Privacy & Security → Open Anyway. On Windows: More info → Run anyway.
+  Signing needs an Apple Developer ID ($99 a year) or a Windows code-signing certificate.
+- The app's version is in `desktop/package.json`.
 
 ## Code
 - `routerbro/kumo_client.py` (REST) and `videohub_client.py` (port 9990 text protocol) have the same methods,

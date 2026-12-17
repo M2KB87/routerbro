@@ -10,3 +10,8 @@ restapi/
 
 __pycache__/
 .DS_Store
+
+# Desktop app build output
+desktop/node_modules/
+desktop/backend-dist/
+desktop/dist/

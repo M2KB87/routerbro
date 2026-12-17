@@ -237,10 +237,19 @@ $("modelPick").onchange = () => {
   say(`✓ This show is for a ${BRANDS[model.brand].split(" ")[0]} ${model.name}: ${ioText(model.size)}.`);
 };
 
-$("saveBtn").onclick = () => {
+$("saveBtn").onclick = async () => {
+  const fileName = (show.name.replace(/[^\w\-. ]+/g, "").trim() || "RouterBro show") + ".json";
+  const text = JSON.stringify(show, null, 2);
+  if (window.routerbroDesktop) {   // the desktop app: a real Save dialog
+    const saved = await window.routerbroDesktop.saveFile(fileName, text);
+    if (!saved) return;
+    dirty = false;
+    remember();
+    return say(`✓ Saved ${saved}.`);
+  }
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(show, null, 2)], {type: "application/json"}));
-  link.download = (show.name.replace(/[^\w\-. ]+/g, "").trim() || "RouterBro show") + ".json";
+  link.href = URL.createObjectURL(new Blob([text], {type: "application/json"}));
+  link.download = fileName;
   link.click();
   URL.revokeObjectURL(link.href);
   dirty = false;

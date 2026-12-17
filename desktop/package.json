@@ -1,0 +1,63 @@
+{
+  "name": "routerbro-desktop",
+  "productName": "RouterBro",
+  "version": "1.0.0",
+  "description": "RouterBro as a desktop app: preprograms AJA KUMO and Blackmagic Videohub routers.",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "backend": "node scripts/buildBackend.js",
+    "icon": "electron scripts/renderIcon.js",
+    "dist": "npm run backend && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "io.github.m2kb87.routerbro",
+    "productName": "RouterBro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend-dist/routerbro-server",
+        "to": "backend"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg"
+        }
+      ],
+      "category": "public.app-category.video",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "RouterBro-${version}-${os}-${arch}.${ext}"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}

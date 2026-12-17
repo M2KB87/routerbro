@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- RouterBro: a BNC connector, head-on, wearing sunglasses. Colours from the Broadcast theme. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232832"/>
+      <stop offset="1" stop-color="#0f1114"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ffb224" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffb224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chrome" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#c9ced6"/>
+      <stop offset="0.55" stop-color="#8d96a3"/>
+      <stop offset="0.8" stop-color="#d8dce2"/>
+      <stop offset="1" stop-color="#7b8490"/>
+    </linearGradient>
+    <linearGradient id="barrel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5d6570"/>
+      <stop offset="1" stop-color="#9aa2ad"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.42" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#e4ddcc"/>
+    </radialGradient>
+    <radialGradient id="pin" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fff1c2"/>
+      <stop offset="0.45" stop-color="#ffb224"/>
+      <stop offset="1" stop-color="#b86f00"/>
+    </radialGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2f38"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <clipPath id="tileClip"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <clipPath id="lensClip">
+      <path d="M262 418 H492 Q500 418 498 430 L484 500 Q476 548 424 548 H330 Q282 548 272 504 L258 432 Q256 418 262 418 Z"/>
+      <path d="M762 418 H532 Q524 418 526 430 L540 500 Q548 548 600 548 H694 Q742 548 752 504 L766 432 Q768 418 762 418 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- tile -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="#3a414c" stroke-width="3"/>
+  <circle cx="512" cy="540" r="390" fill="url(#glow)" clip-path="url(#tileClip)"/>
+
+  <!-- bayonet lugs (the ears) -->
+  <rect x="180" y="505" width="70" height="70" rx="22" fill="url(#chrome)"/>
+  <rect x="774" y="505" width="70" height="70" rx="22" fill="url(#chrome)"/>
+
+  <!-- knurled coupling ring -->
+  <circle cx="512" cy="540" r="292" fill="url(#chrome)"/>
+  <circle cx="512" cy="540" r="279" fill="none" stroke="#6f7884" stroke-width="16" stroke-dasharray="7 11" opacity="0.55"/>
+  <circle cx="512" cy="540" r="292" fill="none" stroke="#5b636e" stroke-width="4"/>
+
+  <!-- barrel and dielectric (the face) -->
+  <circle cx="512" cy="540" r="238" fill="url(#barrel)"/>
+  <circle cx="512" cy="540" r="206" fill="url(#face)"/>
+
+  <!-- centre pin (the nose) -->
+  <circle cx="512" cy="575" r="34" fill="url(#pin)"/>
+  <circle cx="501" cy="563" r="9" fill="#fff" opacity="0.8"/>
+
+  <!-- smirk -->
+  <path d="M448 662 Q520 700 592 646" fill="none" stroke="#2b313b" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- sunglasses -->
+  <path d="M176 438 L262 432" stroke="#07080a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M848 438 L762 432" stroke="#07080a" stroke-width="22" stroke-linecap="round"/>
+  <path d="M488 436 Q512 420 536 436" fill="none" stroke="#07080a" stroke-width="22" stroke-linecap="round"/>
+  <g clip-path="url(#lensClip)">
+    <rect x="240" y="400" width="544" height="170" fill="url(#lens)"/>
+    <!-- amber shine -->
+    <path d="M300 430 L350 430 L300 540 L250 540 Z" fill="#ffb224" opacity="0.85"/>
+    <path d="M372 430 L392 430 L342 540 L322 540 Z" fill="#ffb224" opacity="0.55"/>
+    <path d="M570 430 L620 430 L570 540 L520 540 Z" fill="#ffb224" opacity="0.85"/>
+    <path d="M642 430 L662 430 L612 540 L592 540 Z" fill="#ffb224" opacity="0.55"/>
+  </g>
+  <path d="M262 418 H492 Q500 418 498 430 L484 500 Q476 548 424 548 H330 Q282 548 272 504 L258 432 Q256 418 262 418 Z" fill="none" stroke="#07080a" stroke-width="12"/>
+  <path d="M762 418 H532 Q524 418 526 430 L540 500 Q548 548 600 548 H694 Q742 548 752 504 L766 432 Q768 418 762 418 Z" fill="none" stroke="#07080a" stroke-width="12"/>
+</svg>
